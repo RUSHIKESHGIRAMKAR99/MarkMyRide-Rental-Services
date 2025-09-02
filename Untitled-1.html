@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARKMYRIDE Rental - Premium Car Rentals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+        
+        .car-shadow {
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #60a5fa;
+        }
+        
+        .logo-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            font-size: 0.75rem;
+        }
+        
+        .professional-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        
+        .professional-input {
+            background-color: #334155;
+            border: 1px solid #475569;
+            color: #e2e8f0;
+        }
+        
+        .professional-input:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+        }
+        
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #f1f5f9;
+        }
+        
+        .text-primary {
+            color: #1e40af;
+        }
+        
+        .bg-primary {
+            background-color: #1e40af;
+        }
+        
+        .bg-primary:hover {
+            background-color: #1d4ed8;
+        }
+    </style>
+</head>
+<body class="bg-slate-900">
+    <!-- Header -->
+    <header class="bg-slate-800 shadow-sm sticky top-0 z-50 border-b border-slate-700">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                        <svg width="24" height="24" viewBox="0 0 24 24" class="text-white">
+                            <!-- Simple car icon -->
+                            <path d="M5 11l1.5-4.5h11L19 11v8h-2v-2H7v2H5v-8z" fill="currentColor"/>
+                            <circle cx="8.5" cy="16" r="1.5" fill="currentColor"/>
+                            <circle cx="15.5" cy="16" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl md:text-2xl logo-text">MARKMYRIDE</h1>
+                        <p class="text-xs logo-subtitle hidden sm:block">RENTAL SERVICES</p>
+                    </div>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-slate-700 transition text-slate-300">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8 flex-1 justify-center ml-16">
+                    <a href="#home" class="text-slate-300 hover:text-blue-400 font-medium transition-colors duration-200">Home</a>
+                    <a href="#cars" class="text-slate-300 hover:text-blue-400 font-medium transition-colors duration-200">Cars</a>
+                    <a href="#advantages" class="text-slate-300 hover:text-blue-400 font-medium transition-colors duration-200">Advantages</a>
+                    <a href="#services" class="text-slate-300 hover:text-blue-400 font-medium transition-colors duration-200">Services</a>
+                    <a href="#terms" class="text-slate-300 hover:text-blue-400 font-medium transition-colors duration-200">Terms</a>
+                    <a href="#contact" class="text-slate-300 hover:text-blue-400 font-medium transition-colors duration-200">Contact</a>
+                </nav>
+                
+
+            </div>
+            
+            <!-- Mobile Navigation Menu -->
+            <nav id="mobile-menu" class="hidden md:hidden mt-4 pb-4 border-t border-slate-700">
+                <div class="flex flex-col space-y-3 pt-4">
+                    <a href="#home" class="text-slate-300 hover:text-blue-400 font-medium transition py-2">Home</a>
+                    <a href="#cars" class="text-slate-300 hover:text-blue-400 font-medium transition py-2">Cars</a>
+                    <a href="#advantages" class="text-slate-300 hover:text-blue-400 font-medium transition py-2">Advantages</a>
+                    <a href="#services" class="text-slate-300 hover:text-blue-400 font-medium transition py-2">Services</a>
+                    <a href="#terms" class="text-slate-300 hover:text-blue-400 font-medium transition py-2">Terms</a>
+                    <a href="#contact" class="text-slate-300 hover:text-blue-400 font-medium transition py-2">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg py-16 md:py-24">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 section-title">Find Your Perfect Ride</h2>
+            <p class="text-lg md:text-xl mb-8 text-slate-300 max-w-2xl mx-auto">Premium car rentals for every journey. Professional service you can trust.</p>
+            
+            <!-- Booking Form -->
+            <div class="professional-card p-6 md:p-8 max-w-4xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6">
+                    <div class="text-left">
+                        <label class="block text-slate-200 font-medium mb-2">Pick-up Location</label>
+                        <select class="w-full p-3 professional-input rounded-lg focus:outline-none transition">
+                            <option>Pune</option>
+                        </select>
+                    </div>
+                    <div class="text-left">
+                        <label class="block text-slate-200 font-medium mb-2">Pick-up Date</label>
+                        <input type="date" class="w-full p-3 professional-input rounded-lg focus:outline-none transition">
+                    </div>
+                    <div class="text-left">
+                        <label class="block text-slate-200 font-medium mb-2">Return Date</label>
+                        <input type="date" class="w-full p-3 professional-input rounded-lg focus:outline-none transition">
+                    </div>
+                    <div class="flex items-end">
+                        <button class="w-full bg-primary text-white p-3 rounded-lg hover:bg-primary transition font-medium">
+                            Search Cars
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Cars -->
+    <section id="cars" class="py-16 md:py-20 bg-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16">
+                <h3 class="text-3xl md:text-4xl font-bold section-title mb-4">Our Premium Fleet</h3>
+                <p class="text-slate-300 text-base md:text-lg">Choose from our collection of reliable and well-maintained vehicles</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- TATA PUNCH -->
+                <div class="professional-card overflow-hidden feature-card">
+                    <div class="h-48 md:h-56 bg-slate-700 flex items-center justify-center p-4">
+                        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/130591/punch-exterior-right-front-three-quarter-109.jpeg" 
+                             alt="TATA PUNCH - Compact SUV" 
+                             class="w-full h-full object-contain"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center">
+                            <svg width="120" height="60" viewBox="0 0 120 60" class="text-gray-400">
+                                <rect x="10" y="25" width="100" height="20" rx="6" fill="currentColor"/>
+                                <circle cx="30" cy="50" r="6" fill="currentColor"/>
+                                <circle cx="90" cy="50" r="6" fill="currentColor"/>
+                                <rect x="15" y="15" width="90" height="15" rx="4" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
+                            <h4 class="text-xl font-bold text-slate-100">TATA PUNCH</h4>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium self-start">Compact SUV</span>
+                        </div>
+                        <p class="text-slate-300 mb-4 text-sm">Perfect blend of style, safety, and performance. Ideal for city drives and weekend getaways.</p>
+                        
+                        <!-- Car Features -->
+                        <div class="grid grid-cols-1 gap-2 mb-4">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-blue-600">⛽</span>
+                                <span class="text-xs text-slate-400">Petrol: 18.82 kmpl | CNG: 25 kmpl</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-blue-600">👥</span>
+                                <span class="text-xs text-slate-400">5 Seater • Manual/AMT • 5 Star Safety</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col gap-3">
+                            <div>
+                                <span class="text-2xl font-bold text-primary">₹2,300</span>
+                                <span class="text-gray-500 text-sm">/day</span>
+                                <p class="text-xs text-gray-500">+ ₹7,000 refundable deposit</p>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-3 rounded-lg hover:bg-primary transition font-medium text-sm">
+                                Book TATA PUNCH
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MARUTI BALENO -->
+                <div class="professional-card overflow-hidden feature-card">
+                    <div class="h-48 md:h-56 bg-slate-700 flex items-center justify-center p-4">
+                        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/102663/baleno-exterior-right-front-three-quarter-67.jpeg" 
+                             alt="MARUTI BALENO - Premium Hatchback" 
+                             class="w-full h-full object-contain"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center">
+                            <svg width="120" height="60" viewBox="0 0 120 60" class="text-gray-400">
+                                <rect x="15" y="25" width="90" height="18" rx="5" fill="currentColor"/>
+                                <circle cx="30" cy="50" r="6" fill="currentColor"/>
+                                <circle cx="90" cy="50" r="6" fill="currentColor"/>
+                                <rect x="20" y="18" width="80" height="12" rx="3" fill="currentColor"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
+                            <h4 class="text-xl font-bold text-slate-100">MARUTI BALENO</h4>
+                            <span class="bg-green-900 text-green-300 px-3 py-1 rounded-full text-xs font-medium self-start">Premium Hatchback</span>
+                        </div>
+                        <p class="text-slate-300 mb-4 text-sm">Stylish and fuel-efficient premium hatchback. Perfect for city commuting with modern features.</p>
+                        
+                        <!-- Car Features -->
+                        <div class="grid grid-cols-1 gap-2 mb-4">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-blue-400">⛽</span>
+                                <span class="text-xs text-slate-400">Petrol: 22.35 kmpl | CNG: 30.61 kmpl</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-blue-400">👥</span>
+                                <span class="text-xs text-slate-400">5 Seater • Manual/AMT • 4 Star Safety</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col gap-3">
+                            <div>
+                                <span class="text-2xl font-bold text-blue-400">₹2,000</span>
+                                <span class="text-slate-400 text-sm">/day</span>
+                                <p class="text-xs text-slate-500">+ ₹6,000 refundable deposit</p>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-3 rounded-lg hover:bg-primary transition font-medium text-sm">
+                                Book MARUTI BALENO
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MARUTI ERTIGA -->
+                <div class="professional-card overflow-hidden feature-card">
+                    <div class="h-48 md:h-56 bg-slate-700 flex items-center justify-center p-4">
+                        <img src="https://imgd.aeplcdn.com/664x374/n/cw/ec/51435/ertiga-exterior-right-front-three-quarter-2.jpeg" 
+                             alt="MARUTI ERTIGA - 7 Seater MPV" 
+                             class="w-full h-full object-contain"
+                             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                        <div class="hidden w-full h-full items-center justify-center">
+                            <svg width="120" height="60" viewBox="0 0 120 60" class="text-gray-400">
+                                <rect x="10" y="25" width="100" height="20" rx="6" fill="currentColor"/>
+                                <circle cx="25" cy="50" r="6" fill="currentColor"/>
+                                <circle cx="95" cy="50" r="6" fill="currentColor"/>
+                                <rect x="15" y="15" width="90" height="15" rx="4" fill="currentColor"/>
+                                <rect x="20" y="18" width="20" height="8" rx="2" fill="white" opacity="0.7"/>
+                                <rect x="45" y="18" width="20" height="8" rx="2" fill="white" opacity="0.7"/>
+                                <rect x="70" y="18" width="20" height="8" rx="2" fill="white" opacity="0.7"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-4 gap-2">
+                            <h4 class="text-xl font-bold text-slate-100">MARUTI ERTIGA</h4>
+                            <span class="bg-purple-900 text-purple-300 px-3 py-1 rounded-full text-xs font-medium self-start">7 Seater MPV</span>
+                        </div>
+                        <p class="text-slate-300 mb-4 text-sm">Spacious 7-seater family MPV. Ideal for family trips and group travels with comfort and reliability.</p>
+                        
+                        <!-- Car Features -->
+                        <div class="grid grid-cols-1 gap-2 mb-4">
+                            <div class="flex items-center space-x-2">
+                                <span class="text-blue-400">⛽</span>
+                                <span class="text-xs text-slate-400">Petrol: 20.51 kmpl | CNG: 26.11 kmpl</span>
+                            </div>
+                            <div class="flex items-center space-x-2">
+                                <span class="text-blue-400">👥</span>
+                                <span class="text-xs text-slate-400">7 Seater • Manual/AT • 4 Star Safety</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col gap-3">
+                            <div>
+                                <span class="text-2xl font-bold text-blue-400">₹2,800</span>
+                                <span class="text-slate-400 text-sm">/day</span>
+                                <p class="text-xs text-slate-500">+ ₹8,000 refundable deposit</p>
+                            </div>
+                            <button class="bg-primary text-white px-4 py-3 rounded-lg hover:bg-primary transition font-medium text-sm">
+                                Book MARUTI ERTIGA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages -->
+    <section id="advantages" class="py-16 md:py-20 bg-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16">
+                <h3 class="text-3xl md:text-4xl font-bold section-title mb-4">MARKMYRIDE Advantages</h3>
+                <p class="text-slate-300 text-base md:text-lg">Experience premium car rental services with professional reliability</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 max-w-6xl mx-auto">
+                <!-- Doorstep Delivery -->
+                <div class="professional-card p-6 md:p-8 feature-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-green-600 rounded-lg flex items-center justify-center mr-4">
+                            <span class="text-2xl">🚚</span>
+                        </div>
+                        <div>
+                            <h4 class="text-xl md:text-2xl font-bold text-slate-100">Doorstep Delivery</h4>
+                            <p class="text-green-400 font-semibold">Available 24/7</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex items-start space-x-3">
+                            <span class="text-green-600 mt-1">✓</span>
+                            <span>Free delivery within 40km radius</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-green-600 mt-1">✓</span>
+                            <span>Car delivered to your location anytime</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-green-600 mt-1">✓</span>
+                            <span>No need to visit our office</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-green-600 mt-1">✓</span>
+                            <span>Pickup from your preferred location</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-green-600 mt-1">✓</span>
+                            <span>Professional drivers available on request</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Premium Vehicles -->
+                <div class="professional-card p-6 md:p-8 feature-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center mr-4">
+                            <span class="text-2xl">🚗</span>
+                        </div>
+                        <div>
+                            <h4 class="text-xl md:text-2xl font-bold text-slate-100">Premium Fleet</h4>
+                            <p class="text-blue-400 font-semibold">Well-Maintained Cars</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex items-start space-x-3">
+                            <span class="text-blue-600 mt-1">✓</span>
+                            <span>Top-class vehicles only</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-blue-600 mt-1">✓</span>
+                            <span>Regular maintenance & sanitization</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-blue-600 mt-1">✓</span>
+                            <span>Premium music sound system</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-blue-600 mt-1">✓</span>
+                            <span>Comprehensive insurance coverage</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Affordable Pricing -->
+                <div class="professional-card p-6 md:p-8 feature-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-orange-600 rounded-lg flex items-center justify-center mr-4">
+                            <span class="text-2xl">💰</span>
+                        </div>
+                        <div>
+                            <h4 class="text-xl md:text-2xl font-bold text-slate-100">Competitive Pricing</h4>
+                            <p class="text-orange-400 font-semibold">Best Market Rates</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex items-start space-x-3">
+                            <span class="text-orange-600 mt-1">✓</span>
+                            <span>Transparent pricing structure</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-orange-600 mt-1">✓</span>
+                            <span>No hidden charges or extra fees</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-orange-600 mt-1">✓</span>
+                            <span>Flexible payment options</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-orange-600 mt-1">✓</span>
+                            <span>Special discounts for long-term rentals</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Additional Features -->
+                <div class="professional-card p-6 md:p-8 feature-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-purple-600 rounded-lg flex items-center justify-center mr-4">
+                            <span class="text-2xl">⭐</span>
+                        </div>
+                        <div>
+                            <h4 class="text-xl md:text-2xl font-bold text-slate-100">Premium Features</h4>
+                            <p class="text-purple-400 font-semibold">Value Added Services</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-3 text-slate-300">
+                        <li class="flex items-start space-x-3">
+                            <span class="text-purple-600 mt-1">✓</span>
+                            <span>GPS navigation system included</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-purple-600 mt-1">✓</span>
+                            <span>Mobile charging ports & USB connectivity</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-purple-600 mt-1">✓</span>
+                            <span>Air conditioning in all vehicles</span>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <span class="text-purple-600 mt-1">✓</span>
+                            <span>24/7 customer support</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="text-center mt-12">
+                <div class="bg-primary rounded-xl p-6 md:p-8 text-white max-w-2xl mx-auto">
+                    <h4 class="text-2xl md:text-3xl font-bold mb-4">Ready to Get Started?</h4>
+                    <p class="text-lg mb-6 opacity-90">Book now and enjoy reliable car rental services at competitive prices!</p>
+                    <button class="bg-white text-primary px-8 py-3 rounded-lg hover:bg-gray-100 transition font-semibold text-lg">
+                        Book Your Ride Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-12 md:py-20 bg-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16">
+                <h3 class="text-3xl md:text-4xl font-bold text-slate-100 mb-4">Why Choose MARKMYRIDE?</h3>
+                <p class="text-slate-300 text-base md:text-lg">We make car rental simple, affordable, and reliable</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+                <div class="text-center feature-card p-4 md:p-6">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-blue-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-xl md:text-2xl">🚗</span>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-bold text-slate-100 mb-2">Wide Selection</h4>
+                    <p class="text-slate-300 text-sm md:text-base">From economy to luxury, find the perfect car for your needs</p>
+                </div>
+                
+                <div class="text-center feature-card p-4 md:p-6">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-green-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-xl md:text-2xl">💰</span>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-bold text-slate-100 mb-2">Best Prices</h4>
+                    <p class="text-slate-300 text-sm md:text-base">Competitive rates with no hidden fees or surprises</p>
+                </div>
+                
+                <div class="text-center feature-card p-4 md:p-6">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-purple-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-xl md:text-2xl">⚡</span>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-bold text-slate-100 mb-2">Quick Booking</h4>
+                    <p class="text-slate-300 text-sm md:text-base">Reserve your car in minutes with our easy online system</p>
+                </div>
+                
+                <div class="text-center feature-card p-4 md:p-6">
+                    <div class="w-14 h-14 md:w-16 md:h-16 bg-orange-900 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <span class="text-xl md:text-2xl">🛡️</span>
+                    </div>
+                    <h4 class="text-lg md:text-xl font-bold text-slate-100 mb-2">Full Insurance</h4>
+                    <p class="text-slate-300 text-sm md:text-base">Complete coverage and 24/7 roadside assistance included</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Terms and Conditions -->
+    <section id="terms" class="py-12 md:py-20 bg-slate-900">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-8 md:mb-12">
+                    <h3 class="text-3xl md:text-4xl font-bold text-slate-100 mb-4">Terms & Conditions</h3>
+                    <p class="text-slate-300 text-base md:text-lg">Please read our rental terms carefully before booking</p>
+                </div>
+                
+                <div class="bg-slate-800 rounded-2xl p-6 md:p-8 shadow-lg border border-slate-700">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- Rental Terms -->
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-100 mb-4 flex items-center">
+                                <span class="text-blue-400 mr-2">📋</span>
+                                Rental Terms
+                            </h4>
+                            <ul class="space-y-3 text-slate-300 text-sm md:text-base">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-600 mt-1">•</span>
+                                    <span>Valid driving license required (minimum 1 year old)</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-600 mt-1">•</span>
+                                    <span>Age limit: 21-65 years for rental eligibility</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-600 mt-1">•</span>
+                                    <span>Original documents required at pickup</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-600 mt-1">•</span>
+                                    <span>Vehicle must be returned with same fuel level</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-600 mt-1">•</span>
+                                    <span>Late return charges: ₹200 per hour</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Deposit & Payment -->
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-100 mb-4 flex items-center">
+                                <span class="text-blue-400 mr-2">💳</span>
+                                Deposit & Payment
+                            </h4>
+                            <ul class="space-y-3 text-slate-300 text-sm md:text-base">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    <span>Security deposit: ₹7,000 (refundable)</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    <span>Payment accepted: Cash, UPI</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    <span>Advance booking: 25% of rental amount</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    <span>Cancellation: Free up to 24 hours before</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    <span>Damage charges as per actual repair cost</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Insurance & Safety -->
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-100 mb-4 flex items-center">
+                                <span class="text-blue-400 mr-2">🛡️</span>
+                                Insurance & Safety
+                            </h4>
+                            <ul class="space-y-3 text-slate-300 text-sm md:text-base">
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    <span>Comprehensive insurance included</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    <span>24/7 roadside assistance available</span>
+                                </li>
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    <span>No smoking/drinking allowed in vehicle</span>
+                                </li>
+
+                                <li class="flex items-start space-x-2">
+                                    <span class="text-blue-400 mt-1">•</span>
+                                    <span>GPS tracking for vehicle security</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <!-- Contact for Queries -->
+                        <div>
+                            <h4 class="text-xl font-bold text-slate-100 mb-4 flex items-center">
+                                <span class="text-blue-400 mr-2">📞</span>
+                                Need Help?
+                            </h4>
+                            <div class="bg-slate-700 p-4 rounded-lg border border-slate-600">
+                                <p class="text-slate-300 text-sm md:text-base mb-3">
+                                    Have questions about our terms? Contact our support team:
+                                </p>
+                                <div class="space-y-2 text-sm">
+                                    <p class="font-medium text-blue-400">📧 MarkmyRide@gmail.com</p>
+                                    <p class="font-medium text-blue-400">📱 Call any team member</p>
+                                    <p class="text-slate-400">Available 24/7 for your assistance</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8 p-4 bg-yellow-900/30 border border-yellow-600/50 rounded-lg">
+                        <p class="text-sm text-slate-300">
+                            <span class="font-semibold text-yellow-400">Important:</span> 
+                            By booking with MARKMYRIDE, you agree to all terms and conditions mentioned above. 
+                            Terms are subject to change without prior notice.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="contact" class="py-16 md:py-20 bg-gray-900">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12 md:mb-16">
+                <h3 class="text-3xl md:text-4xl font-bold text-white mb-4" style="text-shadow: 0 0 20px rgba(0, 255, 255, 0.5);">Find Us Here</h3>
+                <p class="text-gray-300 text-base md:text-lg">Visit our location or get directions to pick up your rental car</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 max-w-6xl mx-auto">
+                <!-- Map Container -->
+                <div class="relative">
+                    <div class="bg-gray-800 rounded-2xl p-2 shadow-2xl border-2 border-cyan-400" style="box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);">
+                        <div class="h-80 md:h-96 rounded-xl overflow-hidden relative">
+                            <!-- Google Maps Embed -->
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3781.0234567890123!2d73.78123456789012!3d18.634567890123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2b9876543210f%3A0x1234567890abcdef!2sZudio%20Punawale%20Pune!5e0!3m2!1sen!2sin!4v1703123456789!5m2!1sen!2sin"
+                                width="100%" 
+                                height="100%" 
+                                style="border:0; filter: invert(90%) hue-rotate(180deg) saturate(1.2) brightness(0.9);" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                            <!-- Fluorescent overlay for dark theme effect -->
+                            <div class="absolute inset-0 bg-gradient-to-br from-cyan-500/10 via-transparent to-purple-500/10 pointer-events-none"></div>
+                        </div>
+                    </div>
+                    <!-- Glowing border effect -->
+                    <div class="absolute -inset-1 bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 rounded-2xl blur opacity-30 animate-pulse"></div>
+                </div>
+                
+                <!-- Location Details -->
+                <div class="space-y-6">
+                    <!-- Address Card -->
+                    <div class="bg-gray-800 rounded-2xl p-6 border border-cyan-400/30 shadow-lg" style="box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-xl">📍</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-white">Our Location</h4>
+                        </div>
+                        <div class="text-gray-300 space-y-2">
+                            <p class="text-cyan-300 font-semibold">MARKMYRIDE Car Rentals</p>
+                            <p>Zudio Punawale Area</p>
+                            <p>Punawale, Pune - 411033</p>
+                            <p>Maharashtra, India</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Info -->
+                    <div class="bg-gray-800 rounded-2xl p-6 border border-purple-400/30 shadow-lg" style="box-shadow: 0 0 20px rgba(147, 51, 234, 0.2);">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-purple-400 to-pink-500 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-xl">📞</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-white">Quick Contact</h4>
+                        </div>
+                        <div class="space-y-3 text-gray-300">
+                            <div class="flex items-center space-x-3">
+                                <span class="text-cyan-400">📱</span>
+                                <span class="text-cyan-300 font-medium">8329309432 (Atharv)</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-purple-400">📱</span>
+                                <span class="text-purple-300 font-medium">8830271214 (Rushikesh)</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <span class="text-pink-400">✉️</span>
+                                <span class="text-pink-300 font-medium">MarkmyRide@gmail.com</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Operating Hours -->
+                    <div class="bg-gray-800 rounded-2xl p-6 border border-green-400/30 shadow-lg" style="box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-green-400 to-emerald-500 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-xl">🕒</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-white">Operating Hours</h4>
+                        </div>
+                        <div class="space-y-2 text-gray-300">
+                            <div class="flex justify-between">
+                                <span>Monday - Saturday:</span>
+                                <span class="text-green-300 font-medium">9:00 AM - 9:00 PM</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Sunday:</span>
+                                <span class="text-green-300 font-medium">10:00 AM - 8:00 PM</span>
+                            </div>
+                            <div class="mt-3 p-3 bg-green-900/30 rounded-lg border border-green-400/20">
+                                <p class="text-green-300 text-sm font-medium">🚚 24/7 Doorstep Delivery Available</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Get Directions Button -->
+                    <button class="w-full bg-gradient-to-r from-cyan-500 via-purple-500 to-pink-500 text-white py-4 rounded-xl font-bold text-lg shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:scale-105" style="box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);" onclick="openDirections()">
+                        🗺️ Get Directions
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12 md:py-16 border-t border-gray-800">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 max-w-4xl mx-auto">
+                <!-- Contact Support -->
+                <div>
+                    <h5 class="text-xl md:text-2xl font-bold mb-6 text-center md:text-left">Contact Support</h5>
+                    <div class="space-y-4 text-gray-300">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-blue-400">📞</span>
+                            <div>
+                                <p class="font-medium">Atharv Jagtap</p>
+                                <p class="text-sm">8329309432</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-blue-400">📞</span>
+                            <div>
+                                <p class="font-medium">Rushikesh Giramkar</p>
+                                <p class="text-sm">8830271214</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-blue-400">📞</span>
+                            <div>
+                                <p class="font-medium">Kunal Khekhade</p>
+                                <p class="text-sm">8208655470</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-blue-400">📞</span>
+                            <div>
+                                <p class="font-medium">Manthan Sapkal</p>
+                                <p class="text-sm">7058415290</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 pt-2">
+                            <span class="text-blue-400">✉️</span>
+                            <p>MarkmyRide@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Email Subscription -->
+                <div>
+                    <h5 class="text-xl md:text-2xl font-bold mb-6 text-center md:text-left">Stay Updated</h5>
+                    <p class="text-gray-300 mb-6">Get the latest offers and updates delivered to your inbox!</p>
+                    <div class="space-y-4">
+                        <input 
+                            type="email" 
+                            placeholder="Enter your email address" 
+                            class="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
+                        >
+                        <button class="w-full bg-primary text-white py-3 rounded-lg hover:bg-primary transition font-medium">
+                            Subscribe Now
+                        </button>
+                        <p class="text-xs text-gray-400 text-center">We respect your privacy. Unsubscribe at any time.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 MARKMYRIDE Rental. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Mobile menu functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Add booking functionality
+        document.querySelectorAll('button').forEach(button => {
+            if (button.textContent.includes('Book Now') || button.textContent.includes('Search Cars')) {
+                button.addEventListener('click', function() {
+                    alert('Booking system activated! In a real website, this would connect to your reservation system.');
+                });
+            }
+            if (button.textContent.includes('Subscribe Now')) {
+                button.addEventListener('click', function() {
+                    const emailInput = document.querySelector('input[type="email"]');
+                    const email = emailInput.value.trim();
+                    
+                    if (email && email.includes('@')) {
+                        alert(`Thank you for subscribing! We'll send updates to ${email}`);
+                        emailInput.value = '';
+                    } else {
+                        alert('Please enter a valid email address.');
+                    }
+                });
+            }
+        });
+
+        // Google Maps directions function
+        function openDirections() {
+            const destination = "Zudio Punawale, Pune, Maharashtra 411033, India";
+            const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
+            window.open(googleMapsUrl, '_blank');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97883193e0b82982',t:'MTc1Njc2NTYzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
